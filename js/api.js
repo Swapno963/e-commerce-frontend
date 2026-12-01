@@ -70,10 +70,27 @@
         demo: true,
       });
     }
-    return jsonp("order", fields).then(function (data) {
-      if (data && data.ok) return data;
-      throw new Error((data && data.error) || "Order failed");
-    });
+    return fetch(gasUrl(), {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(fields),
+    })
+      .then(function (res) {
+        return res.text();
+      })
+      .then(function (text) {
+        var data;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          throw new Error(
+            "Order API did not return JSON. In Apps Script: Deploy → New version (Execute as Me, Anyone), then authorize Sheets."
+          );
+        }
+        if (data && data.ok) return data;
+        throw new Error((data && data.error) || "Order failed");
+      });
   }
 
   w.ShopAPI = { get: get, submitOrder: submitOrder, usingLiveApi: usingLiveApi };
