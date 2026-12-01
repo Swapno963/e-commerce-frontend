@@ -34,8 +34,8 @@
         reject(new Error("Network error"));
       };
       const params = Object.assign({}, extraParams || {});
-      delete params.action;
       params.op = action;
+      params.action = action;
       params.callback = cb;
       const query = Object.keys(params)
         .map(function (k) {
@@ -88,27 +88,7 @@
         demo: true,
       });
     }
-    const payload = Object.assign({ op: "order" }, fields);
-    return fetch(gasUrl(), {
-      method: "POST",
-      redirect: "follow",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload),
-    })
-      .then(function (res) {
-        return res.text();
-      })
-      .then(function (text) {
-        var data;
-        try {
-          data = JSON.parse(text);
-        } catch (e) {
-          throw new Error(
-            "Order API did not return JSON. Run doGet once in Apps Script (Allow Sheets), then Deploy → New version (Me / Anyone)."
-          );
-        }
-        return asOrder(data);
-      });
+    return jsonp("order", fields).then(asOrder);
   }
 
   w.ShopAPI = { get: get, submitOrder: submitOrder, usingLiveApi: usingLiveApi };
