@@ -1,0 +1,123 @@
+{
+  "config": {
+    "shop_name": "Simple Shop",
+    "whatsapp": "8801XXXXXXXXX",
+    "messenger_url": "https://m.me/yourpage",
+    "pixel_id": "",
+    "delivery_dhaka": "60",
+    "delivery_outside": "120",
+    "low_stock_threshold": "5",
+    "currency": "৳"
+  },
+  "products": [
+    {
+      "id": "oxford-blue",
+      "name": "Classic Oxford Shirt",
+      "description": "Everyday cotton oxford. Regular fit, button-down collar.",
+      "price": 1200,
+      "images": [
+        "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=900",
+        "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=900"
+      ]
+    },
+    {
+      "id": "check-casual",
+      "name": "Casual Check Shirt",
+      "description": "Soft cotton check. Easy with jeans or panjabi pajama.",
+      "price": 980,
+      "images": ["https://images.unsplash.com/photo-1596753385371-6e4dd5e5c0c0?w=900"]
+    },
+    {
+      "id": "panjabi-white",
+      "name": "White Cotton Panjabi",
+      "description": "Breathable cotton panjabi for Eid and jummah.",
+      "price": 1450,
+      "images": ["https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=900"]
+    },
+    {
+      "id": "panjabi-navy",
+      "name": "Navy Panjabi",
+      "description": "Navy cotton panjabi, mandarin collar, side slits.",
+      "price": 1550,
+      "images": ["https://images.unsplash.com/photo-1617137968427-85924c800a22?w=900"]
+    },
+    {
+      "id": "polo-navy",
+      "name": "Navy Polo",
+      "description": "Pique polo, rib collar, two-button placket.",
+      "price": 750,
+      "images": ["https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=900"]
+    },
+    {
+      "id": "linen-beige",
+      "name": "Beige Linen Shirt",
+      "description": "Light linen for summer. Relaxed fit.",
+      "price": 1350,
+      "images": ["https://images.unsplash.com/photo-1598033120113-eacf6dbfd7a8?w=900"]
+    }
+  ],
+  "variants": [
+    { "product_id": "oxford-blue", "color": "Blue", "size": "M", "stock": 8, "sku": "OX-BL-M" },
+    { "product_id": "oxford-blue", "color": "Blue", "size": "L", "stock": 3, "sku": "OX-BL-L" },
+    { "product_id": "oxford-blue", "color": "Blue", "size": "XL", "stock": 0, "sku": "OX-BL-XL" },
+    { "product_id": "oxford-blue", "color": "White", "size": "M", "stock": 6, "sku": "OX-WH-M" },
+    { "product_id": "oxford-blue", "color": "White", "size": "L", "stock": 6, "sku": "OX-WH-L" },
+    { "product_id": "oxford-blue", "color": "White", "size": "XL", "stock": 2, "sku": "OX-WH-XL" },
+    { "product_id": "oxford-blue", "color": "Red", "size": "M", "stock": 4, "sku": "OX-RD-M" },
+    { "product_id": "oxford-blue", "color": "Red", "size": "L", "stock": 1, "sku": "OX-RD-L" },
+    { "product_id": "oxford-blue", "color": "Red", "size": "XL", "stock": 0, "sku": "OX-RD-XL" },
+    { "product_id": "check-casual", "color": "Green", "size": "M", "stock": 5, "sku": "CK-GN-M" },
+    { "product_id": "check-casual", "color": "Green", "size": "L", "stock": 5, "sku": "CK-GN-L" },
+    { "product_id": "check-casual", "color": "Brown", "size": "M", "stock": 2, "sku": "CK-BR-M" },
+    { "product_id": "check-casual", "color": "Brown", "size": "L", "stock": 0, "sku": "CK-BR-L" },
+    { "product_id": "panjabi-white", "color": "White", "size": "M", "stock": 10, "sku": "PJ-WH-M" },
+    { "product_id": "panjabi-white", "color": "White", "size": "L", "stock": 12, "sku": "PJ-WH-L" },
+    { "product_id": "panjabi-white", "color": "White", "size": "XL", "stock": 7, "sku": "PJ-WH-XL" },
+    { "product_id": "panjabi-navy", "color": "Navy", "size": "M", "stock": 4, "sku": "PJ-NV-M" },
+    { "product_id": "panjabi-navy", "color": "Navy", "size": "L", "stock": 4, "sku": "PJ-NV-L" },
+    { "product_id": "panjabi-navy", "color": "Navy", "size": "XL", "stock": 1, "sku": "PJ-NV-XL" },
+    { "product_id": "polo-navy", "color": "Navy", "size": "M", "stock": 9, "sku": "PO-NV-M" },
+    { "product_id": "polo-navy", "color": "Navy", "size": "L", "stock": 9, "sku": "PO-NV-L" },
+    { "product_id": "polo-navy", "color": "Navy", "size": "XL", "stock": 9, "sku": "PO-NV-XL" },
+    { "product_id": "linen-beige", "color": "Beige", "size": "M", "stock": 3, "sku": "LN-BG-M" },
+    { "product_id": "linen-beige", "color": "Beige", "size": "L", "stock": 2, "sku": "LN-BG-L" },
+    { "product_id": "linen-beige", "color": "Beige", "size": "XL", "stock": 0, "sku": "LN-BG-XL" }
+  ],
+  "reviews": [
+    {
+      "customer": "Rahim",
+      "rating": 5,
+      "review": "Quality valo. Size L perfect. 2 dine delivery.",
+      "photo_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+      "order_image_url": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"
+    },
+    {
+      "customer": "Nabila",
+      "rating": 5,
+      "review": "Panjabi ta soft. Photo theke better.",
+      "photo_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
+      "order_image_url": "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600"
+    },
+    {
+      "customer": "Karim",
+      "rating": 4,
+      "review": "Polo nice. Delivery slightly late but product ঠিক আছে।",
+      "photo_url": "",
+      "order_image_url": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600"
+    },
+    {
+      "customer": "Farzana",
+      "rating": 5,
+      "review": "Linen shirt summer e onek comfortable.",
+      "photo_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
+      "order_image_url": "https://images.unsplash.com/photo-1598033120113-eacf6dbfd7a8?w=600"
+    },
+    {
+      "customer": "Hasan",
+      "rating": 5,
+      "review": "Oxford shirt office e pori. Fabric thick na.",
+      "photo_url": "",
+      "order_image_url": ""
+    }
+  ]
+}
