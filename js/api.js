@@ -12,7 +12,7 @@
     return /^https:\/\//i.test(gasUrl());
   }
 
-  function jsonp(action) {
+  function jsonp(action, extraParams) {
     return new Promise(function (resolve, reject) {
       const cb = "cb_" + Date.now() + "_" + Math.random().toString(36).slice(2);
       const script = document.createElement("script");
@@ -33,13 +33,14 @@
         cleanup();
         reject(new Error("Network error"));
       };
-      script.src =
-        gasUrl() +
-        (gasUrl().indexOf("?") >= 0 ? "&" : "?") +
-        "action=" +
-        encodeURIComponent(action) +
-        "&callback=" +
-        encodeURIComponent(cb);
+      const params = Object.assign({ action: action, callback: cb }, extraParams || {});
+      const query = Object.keys(params)
+        .map(function (k) {
+          return encodeURIComponent(k) + "=" + encodeURIComponent(params[k] == null ? "" : String(params[k]));
+        })
+        .join("&");
+      const base = gasUrl();
+      script.src = base + (base.indexOf("?") >= 0 ? "&" : "?") + query;
       document.head.appendChild(script);
     });
   }
@@ -69,45 +70,9 @@
         demo: true,
       });
     }
-    return new Promise(function (resolve, reject) {
-      const iframe = document.createElement("iframe");
-      iframe.name = "order_iframe_" + Date.now();
-      iframe.style.display = "none";
-      const form = document.createElement("form");
-      form.method = "POST";
-      form.action = gasUrl();
-      form.target = iframe.name;
-      Object.keys(fields).forEach(function (k) {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = k;
-        input.value = fields[k] == null ? "" : String(fields[k]);
-        form.appendChild(input);
-      });
-      let done = false;
-      const timer = setTimeout(function () {
-        if (done) return;
-        done = true;
-        window.removeEventListener("message", onMsg);
-        iframe.remove();
-        form.remove();
-        reject(new Error("Order timed out — আবার চেষ্টা করুন"));
-      }, 25000);
-      function onMsg(ev) {
-        if (!ev.data || typeof ev.data !== "object" || done) return;
-        if (!("ok" in ev.data)) return;
-        done = true;
-        clearTimeout(timer);
-        window.removeEventListener("message", onMsg);
-        iframe.remove();
-        form.remove();
-        if (ev.data.ok) resolve(ev.data);
-        else reject(new Error(ev.data.error || "Order failed"));
-      }
-      window.addEventListener("message", onMsg);
-      document.body.appendChild(iframe);
-      document.body.appendChild(form);
-      form.submit();
+    return jsonp("order", fields).then(function (data) {
+      if (data && data.ok) return data;
+      throw new Error((data && data.error) || "Order failed");
     });
   }
 
